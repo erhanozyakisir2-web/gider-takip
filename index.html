@@ -270,7 +270,7 @@ async function backup(full){const out={app:'gidertakip',v:1,at:new Date().toISOS
  if(await dl(name,txt,'application/json')){S.lastBackup=Date.now();save();render();toast('Yedek hazırlandı')}else fallbackBox('Yedek (JSON)',txt)}
 async function init(){try{db=await openDB();const x=await kv('readonly',s=>s.get('state'));if(x)S=Object.assign(S,x)}catch(e){memOnly=true}render();initSync()}
 /* ===== Firebase (GitHub Pages) ===== */
-const FIREBASE_CONFIG={apiKey:"BURAYA",authDomain:"BURAYA.firebaseapp.com",databaseURL:"https://BURAYA-default-rtdb.firebaseio.com",projectId:"BURAYA",appId:"BURAYA"};
+const FIREBASE_CONFIG={apiKey:"AIzaSyBL5RCK1QBNVkD8WUQq23hPoRLIO3QtDKk",authDomain:"gider-takip-1993e.firebaseapp.com",databaseURL:"https://gider-takip-1993e-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gider-takip-1993e",appId:"1:564205764303:web:99f2315fa37c1df92c81ba"};
 let fbRef=null;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 document.querySelector('.top').insertAdjacentHTML('beforeend','<button class="b" onclick="firebase.auth().signOut()">Çıkış</button>');
