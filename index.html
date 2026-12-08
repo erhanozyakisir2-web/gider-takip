@@ -43,6 +43,38 @@ th{font-size:12px;color:var(--mut);font-weight:600}td.n,th.n{text-align:right}
 .empty{text-align:center;padding:28px;color:var(--mut)}
 svg text{fill:var(--mut);font-size:10px}
 @media(max-width:600px){.f{grid-template-columns:1fr}.f .w{grid-column:1}}
+
+:root{--bg:#f3f6fb;--card:#fff;--bd:#e4e9f2;--pri:#1f5eff;--sh:0 1px 2px rgba(15,27,61,.06),0 4px 14px rgba(15,27,61,.04)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1220;--card:#141d33;--bd:#25304b;--pri:#6c93ff}}
+header{display:none}body{padding-left:232px}main{max-width:1180px;padding:26px 28px}
+#sb{position:fixed;inset:0 auto 0 0;width:232px;background:#0f1b3d;color:#aebbe0;display:flex;flex-direction:column;padding:18px 12px;padding-top:calc(18px + env(safe-area-inset-top,0px));z-index:10}
+#sb .lg{font-size:19px;color:#fff;padding:4px 10px 20px;font-weight:600}#sb .lg b{color:#7da2ff}
+#sb nav{display:flex;flex-direction:column;gap:2px;margin:0}
+#sb nav button{display:flex;gap:10px;align-items:center;background:none;color:#aebbe0;padding:10px 12px;border-radius:10px;font-weight:600;text-align:left}
+#sb nav button:hover{background:rgba(255,255,255,.07)}#sb nav button.on{background:var(--pri);color:#fff}
+#sb .sp{flex:1}#sb .out{background:rgba(255,255,255,.08);color:#dbe5ff;border:0;border-radius:10px;padding:10px;font:inherit;font-weight:600;cursor:pointer}
+#sy{position:fixed;left:18px;bottom:68px;z-index:11;background:rgba(255,255,255,.12)!important;color:#cfe0ff!important}
+.card{border-radius:14px;box-shadow:var(--sh)}.grid .card{border-left:4px solid var(--pri)}
+.grid .card:nth-child(2){border-left-color:var(--ok)}.grid .card:nth-child(3){border-left-color:var(--warn)}.grid .card:nth-child(4){border-left-color:#0ea5b7}.grid .card:nth-child(5){border-left-color:var(--bad)}
+.v{font-size:24px;letter-spacing:-.02em}th{text-transform:uppercase;letter-spacing:.04em;font-size:11px}tbody tr:hover td,table tr:hover td{background:rgba(31,94,255,.04)}
+.bar h2{font-size:20px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.ch0{background:var(--bg);text-align:center;font-size:11px;font-weight:700;color:var(--mut);padding:8px 0;text-transform:uppercase}
+.cd{background:var(--card);min-height:104px;padding:6px;cursor:pointer;position:relative;overflow:hidden}.cd.o{background:var(--bg);cursor:default}
+.cd.td{box-shadow:inset 0 0 0 2px var(--pri)}.cd.sel{background:rgba(31,94,255,.09)}.cd b{font-size:13px}
+.dt{float:right;font-size:11px;font-weight:700;color:var(--bad)}
+.ch{display:block;font-size:11px;padding:1px 6px;border-radius:5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:normal}
+.ch.g1{background:rgba(18,161,80,.16);color:var(--ok)}.ch.g2{background:rgba(217,138,11,.18);color:var(--warn)}.ch.g3{background:rgba(217,58,58,.16);color:var(--bad)}.ch.gi{background:rgba(31,94,255,.15);color:var(--pri)}.mo{font-size:11px;color:var(--mut);font-style:normal}
+.lgd{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:10px 2px}
+#fab{position:fixed;right:24px;bottom:24px;z-index:12;height:54px;padding:0 22px;border:0;border-radius:27px;background:var(--pri);color:#fff;font:inherit;font-weight:700;font-size:15px;box-shadow:0 8px 22px rgba(31,94,255,.4);cursor:pointer}
+.seg{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:10px;margin-bottom:12px}.seg button{flex:1;border:0;background:none;padding:9px;border-radius:8px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer}.seg .on{background:var(--card);color:var(--pri);box-shadow:var(--sh)}
+.big{font-size:30px;font-weight:700;text-align:center;padding:14px}
+@media(max-width:800px){body{padding-left:0;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}main{padding:14px 12px}
+#sb{inset:auto 0 0 0;width:auto;flex-direction:row;padding:6px 2px calc(6px + env(safe-area-inset-bottom,0px))}#sb .lg,#sb .sp,#sb .out{display:none}
+#sb nav{flex-direction:row;width:100%}#sb nav button{flex:1;flex-direction:column;gap:1px;font-size:10px;padding:6px 0;align-items:center;justify-content:center}
+#sy{left:auto;right:10px;bottom:auto;top:calc(8px + env(safe-area-inset-top,0px));background:var(--card)!important;color:var(--mut)!important;border:1px solid var(--bd)}
+#fab{right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.cd{min-height:62px;padding:4px}.ch{font-size:0;height:5px;padding:0;margin-top:2px}.dt{font-size:9px}.cd b{font-size:12px}}
 </style></head><body>
 <header><div class="top"><div class="logo">₺ <span>Gider</span>Takip</div>
 <span id="sy" class="chip c1" style="font-size:12px"></span><nav id="nav"></nav></div></header>
@@ -294,5 +326,47 @@ async function initSync(){
   if(!u){setSync('Giriş gerekli','c2');loginUI();return}
   closeLogin();fbRef=firebase.database().ref('users/'+u.uid);sync=mkSync(fbRef);let first=true;
   fbRef.on('value',s=>{lastSnap=toDocs(s.val());if(first){first=false;firstMerge();setSync('☁ Senkron','c1')}else tryApply()},()=>setSync('Senkron hatası','c3'))})}
+
+/* ===== v4: profesyonel arayüz, takvim, hızlı kayıt ===== */
+let selDay=null,qT='gider',qCat='';
+const NAV=[['dash','📊','Dashboard'],['cal','📅','Takvim'],['list','🧾','Gelir / Gider'],['rep','📈','Raporlar'],['cat','🏷️','Kategoriler'],['bak','💾','Yedekleme']];
+document.body.insertAdjacentHTML('afterbegin','<aside id="sb"><div class="lg">₺ <b>Gider</b>Takip</div><nav id="nav"></nav><div class="sp"></div><button class="out" onclick="firebase.auth().signOut()">Çıkış yap</button></aside>');
+document.body.appendChild($('#sy'));document.querySelector('header').remove();
+document.body.insertAdjacentHTML('beforeend','<button id="fab" onclick="quick()">＋ Hızlı kayıt</button>');
+function render(){
+ $('#nav').innerHTML=NAV.map(([k,i,l])=>`<button class="${view===k?'on':''}" onclick="view='${k}';render()"><span>${i}</span>${l}</button>`).join('');
+ $('#app').innerHTML=(memOnly?'<div class="card warn" style="margin-bottom:12px">Tarayıcı depolaması kullanılamıyor; veriler yalnızca bu oturumda kalır.</div>':'')+({dash,cal,list,rep,cat:catPage,bak}[view])();window.scrollTo(0,0)}
+const catOpts=(v)=>{const n=catNames();if(v&&!n.includes(v))n.push(v);return n.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')+'<option value="__new">+ Yeni kategori ekle…</option>'};
+function fixCat(){const i=$('#e_cat');if(!i)return;const s=document.createElement('select');s.id='e_cat';s.innerHTML=catOpts(i.value);s.onchange=()=>{$('#e_catn').style.display=s.value==='__new'?'block':'none'};i.replaceWith(s);s.insertAdjacentHTML('afterend','<input id="e_catn" placeholder="Yeni kategori adı" style="display:none;margin-top:6px">');const dl=$('#cl');if(dl)dl.remove()}
+const _edit=edit;edit=function(id){_edit(id);fixCat()};
+const _saveE=saveE;saveE=function(id){const s=$('#e_cat');if(s.value==='__new'){const n=($('#e_catn').value||'').trim();if(!n)return toast('Kategori adı girin');ensureCat(n);s.add(new Option(n,n));s.value=n}_saveE(id)};
+function addOn(d){edit();$('#e_date').value=d}
+function cal(){
+ const[y,m]=cur.split('-').map(Number),dim=new Date(y,m,0).getDate(),off=(new Date(y,m-1,1).getDay()+6)%7,today=new Date().toISOString().slice(0,10);
+ if(!selDay||selDay.slice(0,7)!==cur)selDay=today.slice(0,7)===cur?today:cur+'-01';
+ const a=mTx(cur),g=sum(a,isG),pd=sum(a,t=>isG(t)&&t.paid);
+ let h=monthBar()+`<div class="grid"><div class="card"><div class="k">Toplam gider</div><div class="v">${TL(g)}</div></div><div class="card"><div class="k">Ödenen</div><div class="v ok">${TL(pd)}</div></div><div class="card"><div class="k">Kalan ödenecek</div><div class="v warn">${TL(g-pd)}</div></div></div><div class="cal">`;
+ ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].forEach(d=>h+=`<div class="ch0">${d}</div>`);
+ for(let i=0;i<off;i++)h+='<div class="cd o"></div>';
+ for(let d=1;d<=dim;d++){const ds=cur+'-'+String(d).padStart(2,'0'),q=a.filter(t=>t.date===ds),gd=sum(q,isG);
+  h+=`<div class="cd${ds===today?' td':''}${ds===selDay?' sel':''}" onclick="selDay='${ds}';render()"><b>${d}</b>${gd?`<span class="dt">${Math.round(gd).toLocaleString('tr-TR')}</span>`:''}${q.slice(0,3).map(t=>`<i class="ch ${isI(t)?'gi':t.paid?'g1':ds<today?'g3':'g2'}">${esc(t.name)}</i>`).join('')}${q.length>3?`<i class="mo">+${q.length-3}</i>`:''}</div>`}
+ const q=a.filter(t=>t.date===selDay),dt=new Date(selDay+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'});
+ return h+`</div><div class="lgd"><span><span class="ok">■</span> Ödendi</span><span><span class="warn">■</span> Yaklaşan</span><span><span class="bad">■</span> Gecikmiş</span><span><span style="color:var(--pri)">■</span> Gelir</span><span>Sağ üstteki kırmızı sayı: günlük gider toplamı</span></div>
+ <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">${dt}</h3><button class="b p" onclick="addOn('${selDay}')">+ Bu güne kayıt ekle</button></div>${q.length?q.map(t=>`<div class="hb" style="margin:12px 0;flex-wrap:wrap"><span style="width:auto;flex:1;min-width:140px"><b>${esc(t.name)}</b> <span class="mut">${esc(t.cat)}</span></span><b class="${isI(t)?'ok':''}">${isI(t)?'+':''}${TL(t.amount)}</b><button class="tag ${t.paid?'t1':'t0'}" style="border:0;cursor:pointer" onclick="tog('${t.id}')">${t.paid?(isI(t)?'Alındı':'Ödendi'):(isI(t)?'Bekliyor':'Ödenmedi')}</button>${(t.receipts||[]).length?`<button class="b" onclick="showR('${t.id}')">📎 ${t.receipts.length}</button>`:''}<button class="b" onclick="edit('${t.id}')">Düzenle</button></div>`).join(''):'<div class="empty">Bu gün için kayıt yok</div>'}</div>`}
+const _dash=dash;dash=function(){const r=S.tx.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+ return _dash()+`<div class="card" style="margin-top:12px"><h3>Son işlemler</h3>${r.map(t=>`<div class="hb" style="margin:8px 0"><span style="width:auto;flex:1"><b>${esc(t.name)}</b> <span class="mut">${esc(t.cat)} · ${t.date.slice(8)}.${t.date.slice(5,7)}</span></span><b class="${isI(t)?'ok':''}">${isI(t)?'+':'−'}${TL(t.amount)}</b></div>`).join('')||'<div class="empty">Henüz kayıt yok</div>'}</div>`};
+const _bak=bak;bak=function(){return _bak()+'<div class="card" style="margin-top:12px"><h3>Hesap</h3><button class="b d" onclick="firebase.auth().signOut()">Çıkış yap</button></div>'};
+function quick(){window._e={receipts:[],_new:[],_del:[]};qT='gider';const n=catNames(),d=new Date().toISOString().slice(0,10),def=n.includes(qCat)?qCat:(n.includes('Harcama')?'Harcama':n[0]);
+ $('#ov').innerHTML=`<div class="ov"><div class="md"><h3>Hızlı kayıt</h3><div class="seg"><button id="q_g" class="on" onclick="qType('gider')">Gider / Harcama</button><button id="q_i" onclick="qType('gelir')">Gelir</button></div>
+ <input id="q_a" class="big" type="number" inputmode="decimal" step="0.01" placeholder="0,00 ₺"><div class="f" style="margin-top:12px"><div class="w"><label>Açıklama</label><input id="q_n" placeholder="Örn. Market, yakıt, kırtasiye"></div>
+ <div><label>Kategori</label><select id="q_c" onchange="$('#q_cn').style.display=this.value==='__new'?'block':'none'">${catOpts(def)}</select><input id="q_cn" placeholder="Yeni kategori adı" style="display:none;margin-top:6px"></div>
+ <div><label>Tarih</label><input type="date" id="q_d" value="${d}"></div><div class="w"><label><input type="checkbox" id="q_p" checked style="width:auto"> Ödendi / alındı</label></div>
+ <div class="w"><label class="b">📷 Fiş / dekont ekle<input type="file" accept="image/*" multiple hidden onchange="addPh(this)"></label><div class="th" id="e_th"></div></div></div>
+ <p style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="b" onclick="cancelE()">Vazgeç</button><button class="b p" onclick="saveQ()">Kaydet</button></p></div></div>`;setTimeout(()=>{const a=$('#q_a');a&&a.focus()},80)}
+function qType(t){qT=t;$('#q_g').className=t==='gider'?'on':'';$('#q_i').className=t==='gelir'?'on':'';const s=$('#q_c');if(t==='gelir'&&catNames().includes('Gelir'))s.value='Gelir'}
+function saveQ(){const a=+$('#q_a').value;if(!(a>0))return toast('Tutarı girin');let c=$('#q_c').value;if(c==='__new'){c=($('#q_cn').value||'').trim();if(!c)return toast('Kategori adı girin')}
+ ensureCat(c);const d=$('#q_d').value||new Date().toISOString().slice(0,10);
+ S.tx.push({id:uid(),type:qT,date:d,cat:c,name:$('#q_n').value.trim()||(qT==='gelir'?'Gelir':'Harcama'),inst:'',no:'',amount:a,paid:$('#q_p').checked,note:'',receipts:window._e.receipts});
+ qCat=c;cur=d.slice(0,7);save();closeM();render();toast('Kaydedildi')}
 init();
 </script></body></html>
